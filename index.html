@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Civic Action - کوئی نہیں تو ہم سہی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #006937;
+            --primary-light: #008a4a;
+            --primary-dark: #004d28;
+            --secondary: #ffffff;
+            --accent: #f4c430;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .urdu {
+            font-family: 'Segoe UI', serif;
+            direction: rtl;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .navbar {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .pk-flag {
+            width: 40px;
+            height: 24px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-urdu {
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+            opacity: 0.9;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #008a4a 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .stats-section {
+            padding: 3rem 1.5rem;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .how-it-works {
+            padding: 4rem 1.5rem;
+            background: var(--bg-light);
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            color: var(--primary-dark);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+
+        .step-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 1.5rem 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333333;
+        }
+
+        .footer-slogan {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--accent);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--text-light);
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        .register-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .register-option-card {
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .register-option-card.selected {
+            border-color: var(--primary);
+            background: #e8f5e9;
+        }
+
+        .register-option-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-option-title {
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="goToHome()">
+                <svg class="pk-flag" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="240" fill="#01411C"/>
+                    <rect x="100" y="0" width="300" height="240" fill="#FFFFFF"/>
+                    <circle cx="250" cy="120" r="40" fill="#01411C"/>
+                    <polygon points="290,120 250,80 250,160" fill="#FFFFFF"/>
+                </svg>
+                <span class="logo-text">AwamConnect</span>
+                <span class="logo-urdu">عوام کنیکٹ</span>
+            </div>
+            <div class="nav-links">
+                <a onclick="goToHome()">Home</a>
+                <a onclick="goToDashboard()">Dashboard</a>
+                <a onclick="goToReport()">Report Issue</a>
+                <a id="loginBtn" onclick="openLoginModal()">Login / Register</a>
+                <a id="logoutBtn" style="display:none;" onclick="logoutUser()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Stop Waiting for "Someone"</h1>
+            <p class="hero-subtitle">Fix your street, your neighborhood, your Pakistan</p>
+            <div class="cta-buttons">
+                <button class="btn-primary" onclick="goToReport()">📋 Report an Issue</button>
+                <button class="btn-secondary" onclick="goToDashboard()">🗺️ View Issues</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProjects">0</div>
+                    <div class="stat-label">Issues Reported</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedProjects">0</div>
+                    <div class="stat-label">Issues Resolved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalDonations">PKR 0</div>
+                    <div class="stat-label">Funds Raised</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeVolunteers">0</div>
+                    <div class="stat-label">Active Volunteers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📸</div>
+                    <h3>Report Issue</h3>
+                    <p>Take photo of broken street, garbage, or any civic issue</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">✅</div>
+                    <h3>Community Verifies</h3>
+                    <p>3 local residents verify the issue exists</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">💰</div>
+                    <h3>Fund Collection</h3>
+                    <p>Community donates via JazzCash / EasyPaisa</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">🔧</div>
+                    <h3>Problem Solved</h3>
+                    <p>Local contractor fixes the issue</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 style="color:#f4c430;">Contact</h4>
+                    <p>📞 0800-AWAM (2926)</p>
+                    <p>📧 help@awamconnect.pk</p>
+                </div>
+                <div>
+                    <h4 style="color:#f4c430;">Supported By</h4>
+                    <p>Ministry of IT & Telecom Pakistan</p>
+                </div>
+                <div>
+                    <h4 style="color:#f4c430;">Payment Partners</h4>
+                    <p>JazzCash • EasyPaisa</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 AwamConnect - Awkum National Hackathon</p>
+                <p class="footer-slogan">🇵🇰 Pakistan Zindabad 🇵🇰</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Login to AwamConnect</h2>
+            
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+            
+            <div id="loginTab" class="tab-content active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Login</button>
+                </form>
+            </div>
+            
+            <div id="registerTab" class="tab-content">
+                <div class="register-options">
+                    <div class="register-option-card selected" id="volunteerCard" onclick="selectType('volunteer')">
+                        <span class="register-option-icon">👤</span>
+                        <span class="register-option-title">Volunteer</span>
+                    </div>
+                    <div class="register-option-card" id="organizationCard" onclick="selectType('organization')">
+                        <span class="register-option-icon">🏢</span>
+                        <span class="register-option-title">Organization</span>
+                    </div>
+                </div>
+                
+                <form id="volunteerForm" onsubmit="handleVolunteerRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="volFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="volEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="volPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (Optional)</label>
+                        <input type="tel" id="volPhone" placeholder="03001234567">
+                    </div>
+                    <div class="form-group">
+                        <label>Province *</label>
+                        <select id="volProvince" required>
+                            <option value="">Select Province</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Sindh">Sindh</option>
+                            <option value="KPK">KPK</option>
+                            <option value="Balochistan">Balochistan</option>
+                            <option value="Islamabad">Islamabad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="volCity" placeholder="City" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea id="volAddress" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Register as Volunteer</button>
+                </form>
+                
+                <form id="organizationForm" style="display:none;" onsubmit="handleOrgRegister(event)">
+                    <div class="form-group">
+                        <label>Organization Name *</label>
+                        <input type="text" id="orgName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Organization Type *</label>
+                        <select id="orgType" required>
+                            <option value="">Select Type</option>
+                            <option value="ngo">NGO</option>
+                            <option value="company">Private Company</option>
+                            <option value="govt">Government</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="orgEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="orgPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number *</label>
+                        <input type="tel" id="orgPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Province *</label>
+                        <select id="orgProvince" required>
+                            <option value="">Select Province</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Sindh">Sindh</option>
+                            <option value="KPK">KPK</option>
+                            <option value="Balochistan">Balochistan</option>
+                            <option value="Islamabad">Islamabad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="orgCity" placeholder="City" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Office Address *</label>
+                        <textarea id="orgAddress" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Register as Organization</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let selectedType = 'volunteer';
+
+        function goToHome() { window.location.href = 'index.html'; }
+        function goToDashboard() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (token && user.id) {
+                window.location.href = user.user_type === 'volunteer' ? 'volunteer-dashboard.html' : 'organization-dashboard.html';
+            } else {
+                openLoginModal();
+            }
+        }
+        function goToReport() {
+            const token = localStorage.getItem('token');
+            if (token) { window.location.href = 'report.html'; } else { openLoginModal(); }
+        }
+        function openLoginModal() { document.getElementById('loginModal').classList.add('active'); }
+        function closeModal() { document.getElementById('loginModal').classList.remove('active'); }
+        function logoutUser() { localStorage.clear(); window.location.reload(); }
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+            document.getElementById('modalTitle').textContent = tab === 'login' ? 'Login to AwamConnect' : 'Register for AwamConnect';
+        }
+        function selectType(type) {
+            selectedType = type;
+            document.getElementById('volunteerCard').classList.remove('selected');
+            document.getElementById('organizationCard').classList.remove('selected');
+            document.getElementById(type + 'Card').classList.add('selected');
+            document.getElementById('volunteerForm').style.display = type === 'volunteer' ? 'block' : 'none';
+            document.getElementById('organizationForm').style.display = type === 'organization' ? 'block' : 'none';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    alert('Login successful!');
+                    closeModal();
+                    window.location.href = data.redirect;
+                } else {
+                    alert(data.error || 'Login failed');
+                }
+            } catch(e) { alert('Login failed'); }
+        }
+
+        async function handleVolunteerRegister(e) {
+            e.preventDefault();
+            const data = {
+                full_name: document.getElementById('volFullName').value,
+                email: document.getElementById('volEmail').value,
+                password: document.getElementById('volPassword').value,
+                phone_number: document.getElementById('volPhone').value,
+                province: document.getElementById('volProvince').value,
+                city: document.getElementById('volCity').value,
+                address: document.getElementById('volAddress').value
+            };
+            try {
+                const res = await fetch(`${API_URL}/auth/register/volunteer`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    localStorage.setItem('token', result.token);
+                    alert('Registration successful!');
+                    closeModal();
+                    window.location.href = result.redirect;
+                } else {
+                    alert(result.error || 'Registration failed');
+                }
+            } catch(e) { alert('Registration failed'); }
+        }
+
+        async function handleOrgRegister(e) {
+            e.preventDefault();
+            const data = {
+                organization_name: document.getElementById('orgName').value,
+                email: document.getElementById('orgEmail').value,
+                password: document.getElementById('orgPassword').value,
+                phone_number: document.getElementById('orgPhone').value,
+                organization_type: document.getElementById('orgType').value,
+                province: document.getElementById('orgProvince').value,
+                city: document.getElementById('orgCity').value,
+                address: document.getElementById('orgAddress').value
+            };
+            try {
+                const res = await fetch(`${API_URL}/auth/register/organization`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    localStorage.setItem('token', result.token);
+                    alert('Organization registered!');
+                    closeModal();
+                    window.location.href = result.redirect;
+                } else {
+                    alert(result.error || 'Registration failed');
+                }
+            } catch(e) { alert('Registration failed'); }
+        }
+
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (token && user.id) {
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'inline';
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('loginModal');
+            if (e.target === modal) modal.classList.remove('active');
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_URL}/projects/stats/overview`);
+                const data = await res.json();
+                if (data.stats) {
+                    document.getElementById('totalProjects').textContent = data.stats.total_projects || '0';
+                    document.getElementById('completedProjects').textContent = data.stats.completed_projects || '0';
+                    document.getElementById('activeVolunteers').textContent = data.stats.total_volunteers || '0';
+                }
+            } catch(e) {}
+        }
+        loadStats();
+    </script>
+</body>
+</html>

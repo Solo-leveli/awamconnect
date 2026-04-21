@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - AwamConnect</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; }
+        
+        .navbar {
+            background: #006937;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.2); }
+        
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            color: #006937;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .project-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+        .project-header h1 { color: #006937; }
+        
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-verified { background: #d4edda; color: #155724; }
+        .status-funding { background: #cce5ff; color: #004085; }
+        .status-in_progress { background: #fff3cd; color: #856404; }
+        .status-completed { background: #d1e7dd; color: #0f5132; }
+        
+        .project-image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .project-image img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .no-image {
+            background: #f0f0f0;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            color: #666;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .info-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #006937;
+            padding-bottom: 8px;
+        }
+        
+        .info-item {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .info-label {
+            width: 120px;
+            font-weight: 600;
+            color: #666;
+        }
+        .info-value { flex: 1; color: #333; }
+        
+        .funding-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .funding-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            background: #ddd;
+            height: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            background: #28a745;
+            height: 100%;
+            border-radius: 5px;
+        }
+        
+        .btn-primary {
+            background: #006937;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .donations-list {
+            margin-top: 20px;
+        }
+        .donation-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+        
+        .verification-count {
+            background: #006937;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="goHome()">
+            <span class="logo-text">AwamConnect</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="goHome()">Home</a>
+            <a onclick="goToDashboard()">Dashboard</a>
+            <a onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <button class="back-btn" onclick="goBack()">← Back to Dashboard</button>
+        
+        <div id="loadingState" class="loading">
+            <p>Loading project details...</p>
+        </div>
+
+        <div id="projectContent" class="project-detail" style="display: none;"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let projectId = null;
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            const params = new URLSearchParams(window.location.search);
+            projectId = params.get('id');
+            
+            if (!projectId) {
+                goToDashboard();
+                return;
+            }
+            
+            loadProjectDetails();
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = user;
+        }
+
+        async function loadProjectDetails() {
+            try {
+                const res = await fetch(`${API_URL}/projects/${projectId}`);
+                const data = await res.json();
+                
+                if (!data.project) {
+                    alert('Project not found');
+                    goToDashboard();
+                    return;
+                }
+                
+                displayProject(data.project);
+                loadDonations();
+                
+            } catch(e) {
+                console.error('Error loading project:', e);
+                alert('Failed to load project');
+                goToDashboard();
+            }
+        }
+
+        function displayProject(p) {
+            const progress = p.estimated_cost ? (p.funds_raised / p.estimated_cost) * 100 : 0;
+            const verificationNeeded = 3 - (p.verification_count || 0);
+            
+            // Parse images
+            let imageUrl = null;
+            if (p.images) {
+                try {
+                    const images = typeof p.images === 'string' ? JSON.parse(p.images) : p.images;
+                    if (images && images.length > 0) {
+                        imageUrl = images[0];
+                        console.log('Image URL:', imageUrl);
+                    }
+                } catch(e) {
+                    console.error('Error parsing images:', e);
+                }
+            }
+            
+            const html = `
+                <div class="project-header">
+                    <h1>${p.title || 'Untitled'}</h1>
+                    <span class="status-badge status-${p.status}">${p.status}</span>
+                </div>
+                
+                ${imageUrl ? `
+                    <div class="project-image">
+                        <img src="${imageUrl}" alt="${p.title}" onerror="this.parentElement.innerHTML='<div class=\'no-image\'>📷 Image not available</div>'">
+                    </div>
+                ` : `
+                    <div class="no-image">📷 No image uploaded</div>
+                `}
+                
+                <div class="info-grid">
+                    <div class="info-section">
+                        <h3>Issue Details</h3>
+                        <div class="info-item">
+                            <span class="info-label">Description</span>
+                            <span class="info-value">${p.description || 'No description'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Category</span>
+                            <span class="info-value">${p.category || 'Other'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Urgency</span>
+                            <span class="info-value">${p.urgency || 'Medium'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Location</span>
+                            <span class="info-value">${p.exact_address || p.city}, ${p.city}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Reported By</span>
+                            <span class="info-value">${p.reporter_name || 'Anonymous'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Reported On</span>
+                            <span class="info-value">${new Date(p.created_at).toLocaleDateString('en-PK')}</span>
+                        </div>
+                        
+                        <h3 style="margin-top: 25px;">Verifications</h3>
+                        <div class="info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-value">
+                                ${p.verification_count || 0} / 3 verified
+                                ${p.status === 'pending' ? `
+                                    <span class="verification-count">Need ${verificationNeeded} more</span>
+                                ` : ''}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="funding-card">
+                            <h3>Funding Progress</h3>
+                            ${p.estimated_cost ? `
+                                <div class="funding-stats">
+                                    <span>Raised: PKR ${(p.funds_raised || 0).toLocaleString()}</span>
+                                    <span>Goal: PKR ${p.estimated_cost.toLocaleString()}</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.min(progress, 100)}%"></div>
+                                </div>
+                                <p style="text-align: center; margin: 10px 0;">
+                                    ${Math.round(progress)}% Funded
+                                </p>
+                            ` : '<p>No funding goal set</p>'}
+                            
+                            <p>👥 ${p.donor_count || 0} Donors</p>
+                        </div>
+                        
+                        <div id="actionButtons">
+                            ${getActionButtons(p)}
+                        </div>
+                        
+                        <h3 style="margin-top: 25px;">Recent Donations</h3>
+                        <div class="donations-list" id="donationsList">
+                            <p>Loading donations...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('projectContent').style.display = 'block';
+            document.getElementById('projectContent').innerHTML = html;
+        }
+
+        function getActionButtons(p) {
+            const isMyReport = p.reporter_id === currentUser.id;
+            
+            if (currentUser.user_type === 'volunteer') {
+                if (p.status === 'pending' && !isMyReport) {
+                    return `
+                        <button class="btn-success" onclick="verifyProject(true)">✅ Verify This Issue</button>
+                        <button class="btn-warning" onclick="verifyProject(false)">❌ Reject</button>
+                    `;
+                }
+                if (p.status === 'pending' && isMyReport) {
+                    return '<p style="color:#666; padding:10px;">⏳ Waiting for verification (You cannot verify your own report)</p>';
+                }
+                return '<p style="color:#666;">✅ This issue has been verified</p>';
+            }
+            
+            if (currentUser.user_type === 'organization') {
+                if (p.status === 'verified' || p.status === 'funding') {
+                    return `
+                        <input type="number" id="donationAmount" placeholder="Amount (PKR)" 
+                               style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; margin-bottom:10px;" min="100">
+                        <button class="btn-primary" onclick="fundProject()">💰 Fund This Project</button>
+                        ${!p.contractor_id ? `<button class="btn-warning" onclick="claimProject()">🔧 Claim & Solve</button>` : ''}
+                    `;
+                }
+                if (p.status === 'in_progress' && p.contractor_id === currentUser.id) {
+                    return `
+                        <button class="btn-success" onclick="completeProject()">📸 Mark as Complete</button>
+                    `;
+                }
+            }
+            
+            return '';
+        }
+
+        async function loadDonations() {
+            try {
+                const res = await fetch(`${API_URL}/donations/project/${projectId}`);
+                const data = await res.json();
+                const list = document.getElementById('donationsList');
+                
+                if (data.donations && data.donations.length > 0) {
+                    list.innerHTML = data.donations.map(d => `
+                        <div class="donation-item">
+                            <span>${d.is_anonymous ? 'Anonymous' : (d.donor_name || 'Anonymous')}</span>
+                            <span style="color:#006937; font-weight:600;">PKR ${d.amount.toLocaleString()}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    list.innerHTML = '<p>No donations yet. Be the first!</p>';
+                }
+            } catch(e) {
+                document.getElementById('donationsList').innerHTML = '<p>Failed to load donations</p>';
+            }
+        }
+
+        async function verifyProject(isValid) {
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`${API_URL}/projects/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ project_id: projectId, is_valid: isValid, comment: '' })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert(isValid ? '✅ Verified!' : '❌ Rejected');
+                    loadProjectDetails();
+                } else {
+                    alert(data.error || 'Verification failed');
+                }
+            } catch(e) {
+                alert('Verification failed');
+            }
+        }
+
+        async function fundProject() {
+            const amount = document.getElementById('donationAmount')?.value;
+            const token = localStorage.getItem('token');
+            
+            if (!amount || amount < 100) {
+                alert('Minimum donation is PKR 100');
+                return;
+            }
+            
+            const method = confirm('Pay with JazzCash? (OK for JazzCash, Cancel for EasyPaisa)') ? 'jazzcash' : 'easypaisa';
+            
+            try {
+                const res = await fetch(`${API_URL}/donations/${method}/initiate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        project_id: projectId,
+                        amount: parseFloat(amount),
+                        donor_name: currentUser.name,
+                        is_anonymous: false
+                    })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert(`Thank you! PKR ${amount} donation initiated.`);
+                    if (data.demo_mode) {
+                        setTimeout(() => confirmPayment(data.donation_id), 2000);
+                    }
+                } else {
+                    alert(data.error || 'Payment failed');
+                }
+            } catch(e) {
+                alert('Payment failed');
+            }
+        }
+
+        async function claimProject() {
+            const token = localStorage.getItem('token');
+            if (!confirm('Claim this project? You will be responsible for fixing it.')) return;
+            
+            try {
+                const res = await fetch(`${API_URL}/projects/claim`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ project_id: projectId })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert('Project claimed!');
+                    loadProjectDetails();
+                } else {
+                    alert(data.error || 'Failed to claim project');
+                }
+            } catch(e) {
+                alert('Failed to claim project');
+            }
+        }
+
+        async function completeProject() {
+            const token = localStorage.getItem('token');
+            const note = prompt('Add a completion note (optional):');
+            
+            try {
+                const res = await fetch(`${API_URL}/projects/complete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ project_id: projectId, completion_note: note || 'Issue fixed' })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert('Project marked complete!');
+                    loadProjectDetails();
+                } else {
+                    alert(data.error || 'Failed to complete project');
+                }
+            } catch(e) {
+                alert('Failed to complete project');
+            }
+        }
+
+        async function confirmPayment(donationId) {
+            const token = localStorage.getItem('token');
+            try {
+                await fetch(`${API_URL}/donations/confirm`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        donation_id: donationId,
+                        transaction_id: 'DEMO-' + Date.now()
+                    })
+                });
+                alert('Payment confirmed!');
+                loadProjectDetails();
+            } catch(e) {}
+        }
+
+        function goHome() { window.location.href = 'index.html'; }
+        function goBack() { goToDashboard(); }
+        function goToDashboard() {
+            window.location.href = currentUser?.user_type === 'volunteer' 
+                ? 'volunteer-dashboard.html' 
+                : 'organization-dashboard.html';
+        }
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

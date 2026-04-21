@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard - AwamConnect</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; }
+        
+        .navbar {
+            background: #006937;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.2); }
+        
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+        .user-profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: #006937;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 10px;
+        }
+        .user-name { font-weight: 600; }
+        .user-type { color: #006937; font-size: 0.9rem; }
+        .user-points { color: #f4c430; font-weight: 600; margin-top: 5px; }
+        
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { margin-bottom: 5px; }
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #006937;
+            color: white;
+        }
+        
+        .main-content { padding: 30px; }
+        .welcome-banner {
+            background: linear-gradient(135deg, #006937, #008a4a);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-value { font-size: 1.8rem; font-weight: 700; color: #006937; }
+        .stat-label { color: #666; }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background: #006937;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .project-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .project-info h4 { margin-bottom: 5px; }
+        .project-info p { color: #666; font-size: 0.9rem; }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-verified { background: #d4edda; color: #155724; }
+        .status-funding { background: #cce5ff; color: #004085; }
+        .status-in_progress { background: #fff3cd; color: #856404; }
+        .status-completed { background: #d1e7dd; color: #0f5132; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 10px;
+            color: #666;
+        }
+        
+        .verification-count {
+            background: #006937;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="goHome()">
+            <span class="logo-text">AwamConnect</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="goHome()">Home</a>
+            <a onclick="goToReport()">Report Issue</a>
+            <a onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="user-profile">
+                <div class="user-avatar" id="userInitial">V</div>
+                <div class="user-name" id="userName">Loading...</div>
+                <div class="user-type">👤 Volunteer</div>
+                <div class="user-points" id="userPoints">⭐ 0 Points</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="active" onclick="showSection('all')">📋 All Issues</a></li>
+                <li><a onclick="showSection('pending')">⏳ Pending Verification</a></li>
+                <li><a onclick="showSection('verified')">✅ Verified Issues</a></li>
+                <li><a onclick="showSection('myreports')">📌 My Reports</a></li>
+                <li><a onclick="showSection('leaderboard')">🏆 Leaderboard</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="welcome-banner">
+                <h1>Welcome, <span id="welcomeName">Volunteer</span>! 🇵🇰</h1>
+                <p>Report issues and help verify problems in your community.</p>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statPending">0</div>
+                    <div class="stat-label">Need Verification</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statMyReports">0</div>
+                    <div class="stat-label">My Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statPoints">0</div>
+                    <div class="stat-label">My Reputation</div>
+                </div>
+            </div>
+
+            <div id="dynamicContent">
+                <div class="section-header">
+                    <h2>📋 All Issues Near You</h2>
+                    <button class="btn-primary" onclick="goToReport()">+ Report New Issue</button>
+                </div>
+                <div id="contentArea">
+                    <div class="empty-state">Loading issues...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = null;
+        let allProjects = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadUserData();
+            loadAllProjects();
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!token || user.user_type !== 'volunteer') {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = user;
+        }
+
+        function loadUserData() {
+            document.getElementById('userName').textContent = currentUser.name || 'Volunteer';
+            document.getElementById('welcomeName').textContent = currentUser.name?.split(' ')[0] || 'Volunteer';
+            document.getElementById('userInitial').textContent = (currentUser.name?.[0] || 'V').toUpperCase();
+            
+            fetch(`${API_URL}/auth/me`, {
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.user) {
+                    document.getElementById('statPoints').textContent = data.user.reputation_points || 0;
+                    document.getElementById('userPoints').textContent = `⭐ ${data.user.reputation_points || 0} Points`;
+                }
+            });
+        }
+
+        async function loadAllProjects() {
+            try {
+                // Try to get user's location
+                let lat = 31.5204, lng = 74.3587;
+                const savedLocation = localStorage.getItem('userLocation');
+                if (savedLocation) {
+                    const loc = JSON.parse(savedLocation);
+                    lat = loc.lat;
+                    lng = loc.lng;
+                }
+                
+                const res = await fetch(`${API_URL}/projects/nearby?lat=${lat}&lng=${lng}&radius=500`);
+                const data = await res.json();
+                allProjects = data.projects || [];
+                
+                console.log('Loaded projects:', allProjects.length);
+                
+                updateStats();
+                displayProjects(allProjects);
+            } catch(e) {
+                console.error('Failed to load projects:', e);
+                document.getElementById('contentArea').innerHTML = '<div class="empty-state">Failed to load projects. Please refresh.</div>';
+            }
+        }
+
+        function updateStats() {
+            const total = allProjects.length;
+            const pending = allProjects.filter(p => p.status === 'pending').length;
+            const myReports = allProjects.filter(p => p.reporter_id === currentUser.id).length;
+            
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statMyReports').textContent = myReports;
+        }
+
+        function displayProjects(projects) {
+            const area = document.getElementById('contentArea');
+            
+            if (!projects || projects.length === 0) {
+                area.innerHTML = '<div class="empty-state">No issues found. Be the first to report!</div>';
+                return;
+            }
+            
+            area.innerHTML = projects.map(p => {
+                const isPending = p.status === 'pending';
+                const verificationNeeded = 3 - (p.verification_count || 0);
+                const isMyReport = p.reporter_id === currentUser.id;
+                
+                return `
+                    <div class="project-item">
+                        <div class="project-info">
+                            <h4>
+                                ${p.title}
+                                ${isMyReport ? ' <span style="color:#006937;">(Your Report)</span>' : ''}
+                            </h4>
+                            <p>📍 ${p.city} • Reported by: ${p.reporter_name || 'Anonymous'}</p>
+                            <p style="margin-top:5px;">${p.description?.slice(0, 80)}...</p>
+                            <div style="margin-top:8px;">
+                                <span class="status-badge status-${p.status}">${p.status}</span>
+                                ${isPending ? `
+                                    <span class="verification-count">${p.verification_count || 0}/3 Verified</span>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            ${isPending && !isMyReport ? `
+                                <button class="btn-success" onclick="verifyProject(${p.id}, true)">✅ Verify</button>
+                                <button class="btn-danger" onclick="verifyProject(${p.id}, false)">❌ Reject</button>
+                            ` : ''}
+                            ${isPending && isMyReport ? `
+                                <span style="color:#666; padding:8px;">Waiting for verification</span>
+                            ` : ''}
+                            <button class="btn-info" onclick="viewProject(${p.id})">📋 Details</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const header = document.querySelector('.section-header h2');
+            
+            if (section === 'all') {
+                header.textContent = '📋 All Issues Near You';
+                displayProjects(allProjects);
+            } else if (section === 'pending') {
+                header.textContent = '⏳ Issues Needing Verification';
+                const pending = allProjects.filter(p => p.status === 'pending');
+                displayProjects(pending);
+            } else if (section === 'verified') {
+                header.textContent = '✅ Verified Issues';
+                const verified = allProjects.filter(p => p.status === 'verified' || p.status === 'funding');
+                displayProjects(verified);
+            } else if (section === 'myreports') {
+                header.textContent = '📌 My Reported Issues';
+                const myReports = allProjects.filter(p => p.reporter_id === currentUser.id);
+                displayProjects(myReports);
+            } else if (section === 'leaderboard') {
+                header.textContent = '🏆 Community Heroes';
+                loadLeaderboard();
+            }
+        }
+
+        async function loadLeaderboard() {
+            try {
+                const res = await fetch(`${API_URL}/auth/leaderboard`);
+                const data = await res.json();
+                const area = document.getElementById('contentArea');
+                
+                if (data.leaderboard && data.leaderboard.length > 0) {
+                    area.innerHTML = data.leaderboard.map((u, i) => `
+                        <div class="project-item">
+                            <div class="project-info">
+                                <h4>#${i+1} ${u.full_name || u.organization_name}</h4>
+                                <p>${u.city || 'Unknown'} • ${u.user_type || 'volunteer'}</p>
+                            </div>
+                            <div style="font-size:1.5rem; color:#f4c430;">⭐ ${u.reputation_points || 0}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    area.innerHTML = '<div class="empty-state">No heroes yet!</div>';
+                }
+            } catch(e) {
+                area.innerHTML = '<div class="empty-state">Failed to load leaderboard</div>';
+            }
+        }
+
+        async function verifyProject(id, isValid) {
+            const token = localStorage.getItem('token');
+            
+            try {
+                const res = await fetch(`${API_URL}/projects/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ project_id: id, is_valid: isValid, comment: '' })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert(isValid ? '✅ Verified! Thank you!' : '❌ Rejected');
+                    loadAllProjects(); // Reload all projects
+                } else {
+                    alert(data.error || 'Verification failed');
+                }
+            } catch(e) {
+                alert('Network error. Please try again.');
+            }
+        }
+
+        function viewProject(id) {
+            window.location.href = `project-detail.html?id=${id}`;
+        }
+
+        function goHome() { window.location.href = 'index.html'; }
+        function goToReport() { window.location.href = 'report.html'; }
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
